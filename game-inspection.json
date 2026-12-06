@@ -1,0 +1,39 @@
+{
+  "folder": "C:\\test-host\\game",
+  "files": 3,
+  "totalBytes": 115217,
+  "executables": [],
+  "dllsRelatedToMultiplayer": [],
+  "asiPlugins": [],
+  "folders": {
+    "modloader": false,
+    "cleo": false,
+    "scripts": false,
+    "SAMP": false,
+    "userfiles": false
+  },
+  "filesWhoseNameSuggestsMultiplayer": [
+    "sampaux3.ttf"
+  ],
+  "configFiles": [
+    "desktop.ini"
+  ],
+  "standardSampLayout": [
+    {
+      "file": "gta_sa.exe",
+      "present": false
+    },
+    {
+      "file": "samp.exe",
+      "present": false
+    },
+    {
+      "file": "samp.dll",
+      "present": false
+    }
+  ],
+  "suggestion": {
+    "launchExeCandidate": null,
+    "because": "no executable mentions multiplayer markers"
+  }
+}

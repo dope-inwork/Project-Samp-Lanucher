@@ -1,0 +1,78 @@
+[
+ {
+  "key": "hdRoads",
+  "title": "HD Roads",
+  "desc": "Higher-res road textures.",
+  "badge": "Heavy",
+  "tone": "warn",
+  "folder": "modloader/HD Roads"
+ },
+ {
+  "key": "hdVehicles",
+  "title": "HD Vehicles",
+  "desc": "Higher-res vehicle models.",
+  "folder": "modloader/HD Vehicles"
+ },
+ {
+  "key": "hdVegetation",
+  "title": "HD Vegetation",
+  "desc": "Trees, bushes and grass.",
+  "badge": "Changes visibility",
+  "tone": "warn",
+  "folder": "modloader/HD Vegetation"
+ },
+ {
+  "key": "hdFonts",
+  "title": "HD Fonts",
+  "desc": "Sharper in-game text.",
+  "folder": "modloader/HD Fonts"
+ },
+ {
+  "key": "hdWeapons",
+  "title": "HD Weapons",
+  "desc": "Higher-res weapon models.",
+  "folder": "modloader/HD Weapons"
+ },
+ {
+  "key": "hdWheels",
+  "title": "HD Wheels",
+  "desc": "Higher-res wheels.",
+  "folder": "modloader/HD Wheels"
+ },
+ {
+  "key": "hdLiveries",
+  "title": "HD Liveries",
+  "desc": "Vehicle liveries and decals.",
+  "folder": "modloader/HD Liveries"
+ },
+ {
+  "key": "perfNoShadows",
+  "title": "No Shadows",
+  "desc": "Removes ped and vehicle shadows.",
+  "badge": "Increases FPS",
+  "tone": "good",
+  "section": "performance",
+  "default": false,
+  "folder": "modloader/Perf No Shadows"
+ },
+ {
+  "key": "perfNoPost",
+  "title": "No Post Effects",
+  "desc": "No grain, heat haze or colour grading.",
+  "badge": "Increases FPS",
+  "tone": "good",
+  "section": "performance",
+  "default": false,
+  "folder": "modloader/Perf No Post Effects"
+ },
+ {
+  "key": "perfLowDraw",
+  "title": "Low Draw Distance",
+  "desc": "Shorter view distance for weak PCs.",
+  "badge": "Increases FPS",
+  "tone": "good",
+  "section": "performance",
+  "default": false,
+  "folder": "modloader/Perf Low Draw Distance"
+ }
+]

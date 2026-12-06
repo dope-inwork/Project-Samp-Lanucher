@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.discordapp.com; media-src 'self'">
+<title>Project Samp Lanucher Launcher</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+</head>
+<body>
+<video id="bgv" class="bg-video" src="bg.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="bg-shade" aria-hidden="true"></div>
+<header class="bar">
+  <img class="bar-logo" src="logo-t.png" alt=""><span class="bar-title">Project Samp Lanucher Launcher</span>
+  <div class="bar-right">
+    <button id="chip" class="chip" hidden><span id="chipAv" class="av"></span><span id="chipName"></span></button>
+    <button id="min" class="wb" aria-label="Minimize">&#8211;</button>
+    <button id="close" class="wb" aria-label="Close">&#10005;</button>
+  </div>
+</header>
+
+<!-- Discord account tag (first page, bottom-right) -->
+<div id="dtag" class="dtag" hidden>
+  <span id="dtAv" class="av"></span>
+  <span class="chip-account"><span class="chip-provider">CONNECTED AS</span><b id="dtName"></b></span>
+  <span class="chip-status"></span>
+</div>
+
+<!-- 1. verify files -->
+<main id="v-verify" class="center">
+  <img class="hero" src="logo-t.png" alt="Project Samp Lanucher">
+  <section class="box-flat">
+    <div class="row"><span id="status">Starting...</span><span id="pct">0%</span></div>
+    <div class="track"><div id="fill"></div></div>
+    <div class="speed" id="speed"></div>
+    <button id="retry" class="ghost" hidden>Retry</button>
+  </section>
+</main>
+
+<!-- 2. login -->
+<main id="v-login" class="center" hidden>
+  <img class="hero" src="logo-t.png" alt="Project Samp Lanucher">
+  <section class="card">
+    <p class="muted">Sign in to continue to the launcher</p>
+    <button id="loginBtn" class="discord">Login with Discord</button>
+    <p id="loginMsg" class="err"></p>
+    <p class="fine">By continuing you agree to the server rules</p>
+  </section>
+</main>
+
+<!-- 3. dashboard -->
+<main id="v-dash" class="dash" hidden>
+  <div class="left">
+    <img class="logo-sm" src="logo-t.png" alt="Project Samp Lanucher">
+    <p class="tag"><span></span><b id="tagline"></b></p>
+  </div>
+  <button id="logBtn" class="logbtn"><b>CHANGELOG</b><span id="clVer"></span></button>
+  <footer class="stats">
+    <div><b id="sOnline">–</b><span>ONLINE</span></div>
+    <div><b id="sMax">–</b><span>MAX</span></div>
+    <div><b id="sPing">–</b><span>PING</span></div>
+    <div><b id="sUp">–</b><span>UPTIME</span></div>
+    <div><b id="sMem">–</b><span>MEMBERS</span></div>
+  </footer>
+  <div class="connect-wrap">
+    <p id="connMsg" class="err"></p>
+    <button id="connect">&#9654; CONNECT</button>
+  </div>
+</main>
+
+<!-- settings -->
+<div id="settings" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-label="Settings">
+    <div class="m-head"><h2>SETTINGS</h2><button id="sClose" class="wb" aria-label="Close">&#10005;</button></div>
+    <div class="m-user"><span id="mAv" class="av big"></span><div><b id="mName"></b><small>Logged in via Discord</small></div></div>
+    <nav class="tabs">
+      <button data-tab="general" class="on">GENERAL</button>
+      <button data-tab="graphics">GRAPHICS</button>
+      <button data-tab="perf">PERFORMANCE</button>
+    </nav>
+    <div class="m-body">
+      <section data-pane="general">
+        <label for="nick">PLAYER NAME</label>
+        <input id="nick" class="field" maxlength="20" placeholder="Firstname_Lastname" autocomplete="off" spellcheck="false">
+        <small id="nickHint">Format: Firstname_Lastname, letters only (example: John_Smith)</small>
+        <label>SERVER</label>
+        <div class="pick" id="srvName"></div>
+        <small>Which server CONNECT joins.</small>
+        <dl><dt>GTA San Andreas Path</dt><dd id="gPath"></dd><dt>Launch Resolution</dt><dd id="gRes"></dd><dt>Auto-update</dt><dd class="ok">Enabled</dd></dl>
+        <button id="logout" class="danger">LOG OUT</button>
+      </section>
+      <section data-pane="graphics" hidden>
+        <label>LAUNCHER QUALITY</label>
+        <div class="seg" id="qSeg"><button data-q="auto">Auto</button><button data-q="full">Full</button><button data-q="lite">Lite</button></div>
+        <small>Lite drops the blurred panels and glow effects.</small>
+        <small id="pcInfo"></small>
+        <div id="packsWrap" hidden><label>GAME CONTENT</label><small>Turning one off stops it loading. Restart the game to apply.</small><div id="packs"></div></div>
+      </section>
+      <section data-pane="perf" hidden>
+        <small>Written into your game files when you press CONNECT, for the mods that support them. Restart the game to apply.</small>
+        <div id="toggles"></div>
+        <div id="perfPacksWrap" hidden><div id="perfPacks"></div></div>
+        <label>DRAW DISTANCE</label>
+        <div class="seg" data-key="draw"><button data-v="normal">Normal</button><button data-v="medium">Medium</button><button data-v="low">Low</button></div>
+        <label>STREAMING MEMORY</label>
+        <div class="seg" data-key="mem"><button data-v="auto">Auto</button><button data-v="128">128 MB</button><button data-v="256">256 MB</button><button data-v="512">512 MB</button></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- announcement -->
+<div id="ann" class="overlay" hidden>
+  <div class="modal ann">
+    <button id="annX" class="wb x" aria-label="Close">&#10005;</button>
+    <div class="ann-img"><img src="logo-t.png" alt=""></div>
+    <div class="ann-body">
+      <p><span id="annTag" class="pill"></span><small id="annDate"></small></p>
+      <h3 id="annTitle"></h3><p id="annText" class="muted"></p>
+      <ul id="annList" class="cl"></ul>
+      <button id="annOk" class="primary">GOT IT</button>
+    </div>
+  </div>
+</div>
+
+<!-- kicked / banned / warned -->
+<div id="kick" class="overlay" hidden>
+  <div class="modal kickbox" id="kickBox" data-type="kick">
+    <div class="k-head"><span class="k-ico">&#9888;</span><div><h3 id="kTitle"></h3><small id="kSub"></small></div></div>
+    <dl class="k-dl"><dt>REASON</dt><dd id="kReason"></dd><dt id="kExtraL"></dt><dd id="kExtra"></dd><dt>BY</dt><dd id="kBy"></dd></dl>
+    <div class="k-btns"><button id="kClose" class="ghost">CLOSE</button><button id="kReconnect" class="gold">RECONNECT</button></div>
+  </div>
+</div>
+
+<footer id="ver" class="ver"></footer>
+<script src="app.js"></script>
+</body>
+</html>

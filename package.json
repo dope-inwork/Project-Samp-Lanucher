@@ -1,0 +1,48 @@
+{
+  "name": "my-launcher",
+  "version": "0.1.0",
+  "description": "Custom SA-MP server launcher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "backend": "node backend/server.js",
+    "host": "node tools/dev-host.js",
+    "backend:install": "npm --prefix backend install"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "build": {
+    "appId": "com.myserver.launcher",
+    "productName": "Project Samp Lanucher",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "preload-loading.js",
+      "config.js",
+      "src/**",
+      "ui/**",
+      "assets/**",
+      "package.json"
+    ]
+  }
+}

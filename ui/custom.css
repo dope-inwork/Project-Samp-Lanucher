@@ -1,0 +1,56 @@
+/* Your own header / footer look. Loaded AFTER style.css, so style.css can be updated without losing it. Delete the <link> in index.html to go back to the default. */
+
+/* ===== HEADER: very light, see-through ===== */
+.bar { padding: 14px 24px; background: linear-gradient(rgba(5,8,18,.38), rgba(5,8,18,0)); border-bottom: 0; backdrop-filter: none; }
+.bar-title { font-size: 12px; letter-spacing: .16em; color: #8d8a84; }
+.chip { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 4px 16px 4px 4px; font-size: 13px; font-weight: 700; transition: border-color .2s, background .2s; }
+.chip:hover { background: rgba(0,0,0,.75); border-color: rgba(255,255,255,.3); }
+.wb { width: 38px; height: 30px; font-size: 15px; color: #8d8a84; border-radius: 6px; }
+.wb:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+/* ===== FOOTER: very light, see-through ===== */
+.dash::before { height: 112px; background: linear-gradient(rgba(5,8,18,0), rgba(5,8,18,.42)); border-top: 0; backdrop-filter: none; }
+body.lite .dash::before { background: linear-gradient(rgba(5,8,18,0), rgba(5,8,18,.55)); }
+.stats { left: 36px; bottom: 26px; gap: 0; }
+.stats div, .stats div:first-child { background: none; border: 0; border-radius: 0; padding: 4px 26px; }
+.stats div:first-child { padding-left: 0; }
+.stats div + div { border-left: 1px solid rgba(255,255,255,.12); }
+.stats b { font-size: 26px; line-height: 1.1; }
+.stats span { font-size: 10px; letter-spacing: .18em; color: #77746e; }
+#sPing::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 6px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 3px 40% no-repeat, linear-gradient(currentColor, currentColor) 5px 100% / 3px 70% no-repeat, linear-gradient(currentColor, currentColor) 10px 100% / 3px 100% no-repeat; }
+.connect-wrap { right: 36px; bottom: 26px; width: 270px; }
+#connect { padding: 18px 0; font-size: 20px; letter-spacing: .2em; border-radius: 10px; background: linear-gradient(180deg, #f0243a, #c40d28); box-shadow: 0 10px 34px rgba(224,25,46,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+.ver { left: 36px; bottom: 6px; font-size: 10px; letter-spacing: .1em; color: #5d5b57; }
+
+/* =========================================================
+   DISCORD TAG — first page, bottom-right ("Connected as <name>")
+   Reuses the chip look: Discord-blue border, avatar, status dot
+   ========================================================= */
+.dtag {
+  position: fixed; right: 16px; bottom: 16px; z-index: 5;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 42px; max-width: min(300px, calc(100vw - 32px));
+  padding: 5px 14px 5px 5px;
+  border: 1px solid rgba(88,101,242,.42); border-radius: 11px;
+  background: linear-gradient(135deg, rgba(18,17,30,.94), rgba(8,8,11,.92));
+  box-shadow: 0 0 0 2px rgba(88,101,242,.07), 0 5px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+  animation: dtag-in .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.dtag .av { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.20); flex: none; }
+.dtag .chip-account { min-width: 0; display: grid; gap: 1px; line-height: 1.1; }
+.dtag .chip-provider { color: #9ba4ff; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.dtag b { font-family: "Oswald", "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes dtag-in { from { opacity: 0; transform: translateY(10px); } }
+body.lite .dtag { backdrop-filter: none; animation: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .dtag { animation: none; } }
+/* status dot (reuses the .chip-status look; scoped so the header chip is untouched) */
+.dtag .chip-status { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--green); box-shadow: 0 0 9px rgba(61,220,132,.75); }
+
+/* =========================================================
+   VIDEO BACKGROUND (bg.mp4) — sits behind everything
+   ========================================================= */
+.bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none; }
+.bg-shade { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 500px at 80% 110%, rgba(224,25,46,.22), transparent 60%), linear-gradient(180deg, rgba(8,8,10,.15), rgba(8,8,10,.6)); }

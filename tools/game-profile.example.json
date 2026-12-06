@@ -1,0 +1,5 @@
+{
+  "gameExe": "gta_sa.exe",
+  "launch": { "exe": "samp.exe", "args": ["-c", "-n", "{name}", "-h", "{ip}", "-p", "{port}"] },
+  "required": ["gta_sa.exe", "samp.exe", "samp.dll"]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com; media-src 'self'">
+<title>Project Samp Lanucher</title>
+<link rel="stylesheet" href="loading.css">
+</head>
+<body>
+  <!-- the exact Project Samp Lanucher artwork, full screen. Only the shades on top of it are CSS; the image itself is untouched -->
+  <img id="bg" src="../../assets/loading/blast-roleplay-background.png" alt="">
+  <!-- trailer video: plays on top of the artwork once it really starts (the artwork stays as the fallback) -->
+  <video id="bgv" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="vshade"></div>
+  <div class="shade top"></div><div class="shade bottom"></div>
+
+  <div id="ui">
+  <!-- server logo + name, animated in the middle of the video (shown only while the video is playing) -->
+  <div id="hero" class="hero" hidden aria-hidden="true">
+    <div class="hero-glow"></div>
+    <img class="hero-logo" src="../logo-t.png" alt="">
+    <div id="heroName" class="hero-name"></div>
+    <div class="hero-line"></div>
+  </div>
+
+  <header class="top">
+    <div id="who" class="who" hidden>
+      <span id="pAv" class="av"></span>
+      <div><b id="pNick"></b><small id="pDiscord"></small></div>
+    </div>
+    <div class="srv"><b id="srvName"></b><small id="srvAddr"></small></div>
+    <div class="wb"><button id="min" aria-label="Minimize">&#8211;</button><button id="close" aria-label="Cancel and close">&#10005;</button></div>
+  </header>
+
+  <main class="bottom">
+    <section id="music" class="card music">
+      <div class="m-top">
+        <div class="m-cover" aria-hidden="true">&#9835;</div>
+        <div class="m-meta"><b id="mTitle">No music</b><small id="mArtist"></small></div>
+        <button id="mList" class="ic" aria-label="Playlist">&#9776;</button>
+      </div>
+      <div class="m-seek"><span id="mCur">0:00</span><div id="mBar" role="slider" aria-label="Seek" tabindex="0"><i id="mFill"></i></div><span id="mDur">0:00</span></div>
+      <div class="m-ctl">
+        <button id="mPrev" class="ic" aria-label="Previous">&#9198;</button>
+        <button id="mPlay" class="ic big" aria-label="Play">&#9654;</button>
+        <button id="mNext" class="ic" aria-label="Next">&#9197;</button>
+        <label class="vol">&#128266;<input id="mVol" type="range" min="0" max="100" aria-label="Volume"></label>
+      </div>
+      <ul id="mPlaylist" hidden></ul>
+      <p id="mEmpty" class="fine" hidden>No music yet. Add .mp3 files to assets/loading/music and list them in playlist.json.</p>
+      <audio id="audio" preload="auto"></audio>
+    </section>
+
+    <section class="stage">
+      <ol id="steps" class="steps">
+        <li data-step="files"><i></i>CHECKING GAME FILES</li>
+        <li data-step="prepare"><i></i>PREPARING CONNECTION</li>
+        <li data-step="game"><i></i>LOADING GAME</li>
+        <li data-step="server"><i></i>CONNECTING TO SERVER</li>
+      </ol>
+      <h1 id="stageTitle">CHECKING GAME FILES</h1>
+      <p id="stageDetail" class="detail">Starting…</p>
+      <div id="bar" class="bar indet"><div id="fill"></div></div>
+      <div class="meta"><span id="elapsed">0s</span><span id="pct"></span></div>
+    </section>
+
+    <aside class="card info">
+      <p id="welcome" class="welcome"></p>
+      <nav class="tabs"><button data-tab="ann" class="on">ANNOUNCEMENTS</button><button data-tab="rules">RULES</button><button data-tab="social">SOCIAL</button></nav>
+      <div id="infoBody" class="info-body"></div>
+    </aside>
+  </main>
+
+  <div id="ok" class="okbox" hidden><b id="okTitle">CONNECTED</b><span id="okText"></span></div>
+  </div>
+
+  <div id="err" class="overlay" hidden>
+    <div class="errbox" role="alertdialog" aria-labelledby="errTitle">
+      <h2 id="errTitle">CONNECTION PROBLEM</h2>
+      <p id="errMsg"></p><small id="errCode"></small>
+      <div class="btns"><button id="btnCancel" class="ghost">CANCEL</button><button id="btnRetry" class="primary">RETRY</button></div>
+    </div>
+  </div>
+  <script src="loading.js"></script>
+</body>
+</html>
